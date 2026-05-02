@@ -208,19 +208,37 @@ export const useSteamStore = defineStore('steam', () => {
   function simulateWaveformData(trapId: string): number[] {
     const trap = steamTraps.value.find(t => t.id === trapId)
     if (!trap) return []
-    
-    const baseFreq = 0.5 + (trap.pressure / 10) * 0.5
-    const noiseLevel = trap.status === 'normal' ? 0.1 : 0.3
-    
+
+    let baseFreq: number
+    let amplitudeScale: number
+
+    switch (trap.status) {
+      case 'normal':
+        baseFreq = 0.5 + (trap.pressure / 10) * 0.3
+        amplitudeScale = 0.5
+        break
+      case 'leaking':
+        baseFreq = 2.0 + (trap.pressure / 10) * 0.5
+        amplitudeScale = 0.85
+        break
+      case 'blocked':
+        baseFreq = 0.15
+        amplitudeScale = 0.9
+        break
+      default:
+        baseFreq = 0.8
+        amplitudeScale = 0.5
+    }
+
     const data: number[] = []
     for (let i = 0; i < 256; i++) {
       const t = i / 1000
-      const baseWave = Math.sin(2 * Math.PI * baseFreq * t)
-      const noise = (Math.random() - 0.5) * noiseLevel
-      const harmonics = Math.sin(2 * Math.PI * baseFreq * 3 * t) * 0.2
-      data.push(baseWave + harmonics + noise)
+      const baseWave = Math.sin(2 * Math.PI * baseFreq * t) * amplitudeScale
+      const harmonics = Math.sin(2 * Math.PI * baseFreq * 2 * t) * amplitudeScale * 0.3
+      const fixedNoise = Math.sin(t * 50) * 0.02 * amplitudeScale
+      data.push(baseWave + harmonics + fixedNoise)
     }
-    
+
     return data
   }
 
