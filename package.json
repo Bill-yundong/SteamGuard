@@ -6,17 +6,22 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
-    "vue": "^3.4.21",
+    "idb": "^8.0.0",
     "pinia": "^2.1.7",
-    "idb": "^8.0.0"
+    "vue": "^3.4.21"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.4",
+    "@vue/test-utils": "^2.4.10",
+    "happy-dom": "^20.9.0",
     "typescript": "^5.4.2",
     "vite": "^5.1.6",
+    "vitest": "^4.1.5",
     "vue-tsc": "^2.0.6"
   }
 }
